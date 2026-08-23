@@ -1,0 +1,258 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Who&#x27;s Really Choosing Your Headlines - The Easy Way to Quit News Addiction</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Easy Way to Quit News Addiction</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="whos-really-choosing-your-headlines"><a class="header" href="#whos-really-choosing-your-headlines">Who's Really Choosing Your Headlines</a></h1>
+<p>When you open your news app, you feel like you're looking at the world. But you're not. You're looking at a selection — and someone else is doing the selecting.</p>
+<p>This is one of the hardest illusions to see, because it's so deeply woven into the experience of checking the news. You open the app. The headlines appear. They feel like reality. They feel like "what happened today." There's no sense of mediation, no awareness of a filter, no feeling that anything has been left out or rearranged. Just the world, presented as it is.</p>
+<p>But that's not what's happening.</p>
+<p>Imagine standing in front of a window and believing you're seeing everything outside. The whole world, spread out before you. But the window has been placed in a specific wall. It faces a specific direction. The blinds are partially drawn. The glass is slightly tinted. You see what the window shows you. But there's a whole world outside the frame that you never see — because the frame was never designed to show you everything.</p>
+<p>The news feed is a window. And it's been placed, angled, and tinted by someone else.</p>
+<p>What you see when you open the app is not "the news." It's a selection from the news. A subset. A curated view assembled according to criteria you've never examined. The headlines that appear are not the only headlines. They're not even necessarily the most important ones. They're the ones someone — or something — decided to show you.</p>
+<h3 id="the-editor-who-wants-your-attention"><a class="header" href="#the-editor-who-wants-your-attention">The Editor Who Wants Your Attention</a></h3>
+<p>Now, let's talk about who's doing the selecting.</p>
+<p>When you scan the top headlines in your feed, you probably assume they're the most important stories of the day. The ones that matter most. The ones a thoughtful editor would put on the front page.</p>
+<p>But look at those headlines again. Really look. Are they the most important? Or are they the most emotionally charged? The most outrageous? The most likely to make you click, stay, and scroll?</p>
+<p>Imagine a newspaper editor whose only goal was not to inform readers but to keep them reading as long as possible. What stories would that editor put on the front page? The important but complex policy story? Or the scandal? The outrage? The terrifying worst-case scenario?</p>
+<p>The answer is obvious. The editor would put the outrage on the front page. The scandal. The fear. Not because those stories matter most, but because they engage most. They trigger the strongest emotional reactions. They keep readers reading.</p>
+<p>Now here's the part that's hard to accept: that editor exists. But it's not a person. It's an algorithm. And it runs your feed.</p>
+<p>The headlines you see are not selected for importance. They're selected for engagement. The algorithm's job is not to inform you. It's to keep you engaged — because engagement is what generates ad revenue. The feed is optimized for attention, not truth.</p>
+<p>Every time you open the app, you're seeing the result of that optimization. The stories that appear at the top aren't necessarily the ones that matter. They're the ones most likely to make you feel something strong enough to keep you scrolling.</p>
+<h3 id="the-outrage-machine"><a class="header" href="#the-outrage-machine">The Outrage Machine</a></h3>
+<p>Look at what dominates your feed. Political outrage. Celebrity scandals. Inflammatory debates. Worst-case scenarios. Stories about things that could go wrong, people who did something terrible, arguments that are infuriating.</p>
+<p>These stories generate massive engagement. They get shared. They get commented on. They get argued about. They spread through the feed like fire.</p>
+<p>Meanwhile, quieter stories barely register. Complex policy changes that actually affect your life. Incremental improvements in your community. Local efforts that are slowly making things better. These stories don't generate outrage. They don't generate clicks. So they get buried.</p>
+<p>The feed is not a reflection of what matters. It's a reflection of what generates clicks.</p>
+<p>An algorithm optimized for engagement will always prefer outrage over nuance, fear over context, and scandal over substance. Not because those things are more important. But because they're more engaging. The outrage isn't a sign of significance. It's a sign of optimization.</p>
+<p>Think about what that means for your understanding of the world. You've been looking at the feed and assuming that the stories you see are the ones that matter. But the feed isn't showing you what matters. It's showing you what triggers you. The outrage you feel when you scroll isn't a natural response to the state of the world. It's a designed response to a curated selection.</p>
+<p>The feed is an outrage machine. And the outrage is the product.</p>
+<h3 id="what-youre-not-seeing"><a class="header" href="#what-youre-not-seeing">What You're Not Seeing</a></h3>
+<p>Here's where the illusion gets truly strange.</p>
+<p>Try to think about what you didn't see today. What stories were buried? What perspectives were excluded? What voices were silenced?</p>
+<p>The exercise is nearly impossible. You can't see what's not there. The absence is invisible.</p>
+<p>But it exists.</p>
+<p>For every story that gets amplified, dozens are buried. For every voice that gets promoted, dozens are muted. For every perspective that fits the engagement algorithm, dozens of others are filtered out. You don't see them. You can't see them. But they're there — real events, real voices, real stories that never made it into your feed.</p>
+<p>Imagine a library where the librarian only shows you the books most likely to keep you turning pages. The thrillers. The scandals. The controversies. You'd read those books. You'd feel like you were well-read. But you'd never know about the other books — the ones that would have taught you something, challenged you, expanded your understanding. You wouldn't know they existed.</p>
+<p>The same is true of the feed. You can't see what's been excluded, because the exclusion is the point.</p>
+<p>The feed's omissions are invisible but real. What's missing matters as much as what's present — but you'd never know it from looking at the feed. You're not seeing the world. You're seeing a curated selection designed to maximize engagement, and the curation is invisible by design.</p>
+<h3 id="the-choice-that-wasnt-yours"><a class="header" href="#the-choice-that-wasnt-yours">The Choice That Wasn't Yours</a></h3>
+<p>But surely you're in control, right? You choose which stories to click. You choose which headlines to read. You choose which apps to open. The algorithm might curate the feed, but you're still the one making the decisions.</p>
+<p>That's what it feels like. You scroll through the feed, clicking on a story here, swiping past another there. It feels like choice. It feels like agency.</p>
+<p>But the order of the headlines, the wording of the titles, the images accompanying each story — all of it has been selected and arranged to influence what you click on. The choice happens within a frame that was never chosen.</p>
+<p>Imagine being handed a menu where the restaurant has decided which items appear first, which are described most appetizingly, and which are hidden at the bottom. You still get to choose. You still make the decision. But the choice is shaped by forces you never see. The restaurant isn't forcing you to order the pasta. But it's making the pasta look irresistible.</p>
+<p>The feed works the same way. The choice you feel is real, but it operates inside a system designed to shape that choice. The headlines are worded to trigger your emotions. The images are selected to catch your eye. The stories are ordered to keep you engaged. You're choosing, yes. But you're choosing from a menu that was engineered to guide your choice.</p>
+<p>The feed is not a neutral marketplace of ideas. It's a curated experience designed to guide attention. The invisible editor is in charge.</p>
+<h3 id="the-freedom-of-seeing-the-frame"><a class="header" href="#the-freedom-of-seeing-the-frame">The Freedom of Seeing the Frame</a></h3>
+<p>At this point, you might be feeling a flash of unease. Maybe even hopelessness. If the algorithm is in charge, if your choices are being shaped, if you're not really seeing the world — then what's the point? Isn't that a reason to feel trapped?</p>
+<p>But here's the strange part: it's not. Seeing the frame is liberation.</p>
+<p>If you discovered that a window you'd been looking through was actually a carefully edited video feed, would you feel trapped? Or would you feel free — finally able to turn away and see the world directly?</p>
+<p>The realization that the feed is curated is not a prison sentence. It's the key to the door.</p>
+<p>The algorithm's power depends on you not knowing it's there. It works precisely because it's invisible. The moment you see it — the moment you recognize that the feed is a selection, not a window — the frame loses its invisibility. And with it, its authority.</p>
+<p>Because here's what you now know: stepping away from the feed doesn't mean losing the world. It means stepping out of a frame that was never actually showing you the world in the first place.</p>
+<p>You are not looking at the world when you open your news feed. You're looking at a curated selection designed to maximize engagement, not to inform you. The headlines you see are chosen by invisible algorithms that prioritize outrage, fear, and compulsion. The choice you feel is real, but it operates inside a frame that was never chosen.</p>
+<p>And once you see the frame, you can step out of it.</p>
+<p>You can choose deliberately now. You can engage with specific sources for specific purposes — reading a particular article because you chose it, not because it was fed to you. You can seek out the stories that matter to you, on your own terms, with your own attention. Or you can step away entirely, free from the invisible editor's grip.</p>
+<p>The feed was never a window. It was a frame. And the frame was never yours.</p>
+<p>Now you can see past it.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="09.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="11.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="09.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="11.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

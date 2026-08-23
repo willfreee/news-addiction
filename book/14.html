@@ -1,0 +1,275 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>What You&#x27;re Actually Starving For - The Easy Way to Quit News Addiction</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Easy Way to Quit News Addiction</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="what-youre-actually-starving-for"><a class="header" href="#what-youre-actually-starving-for">What You're Actually Starving For</a></h1>
+<p>You've been checking the news because you're hungry. Not for headlines. For something much deeper. And the feed has been giving you salt water instead of food.</p>
+<p>This is one of the most important things you'll ever understand about your relationship with the news. Because up until now, we've been dismantling illusions — showing you that the news doesn't inform you, doesn't protect you, doesn't make you a better citizen, doesn't help you understand the world. And you might be left with a question: <em>if the news isn't giving me anything, why do I keep checking?</em></p>
+<p>The answer is that the news is giving you something. Just not the thing it promises. It's giving you a temporary, restless, agitated distraction from a hunger you've never fully acknowledged. A hunger that is real, legitimate, and completely valid.</p>
+<p>You are not broken. You are not weak. You are not someone with a character flaw that makes you compulsively check the news. You are a human being with genuine needs — and the news feed has been pretending to satisfy them while actually starving them.</p>
+<p>Let's look at what's actually happening when you reach for the phone.</p>
+<h3 id="the-hunger-beneath-the-check"><a class="header" href="#the-hunger-beneath-the-check">The Hunger Beneath the Check</a></h3>
+<p>The surface impulse is simple: <em>check what's happening.</em> You open the feed. You scan the headlines. You feel, briefly, like you're doing something necessary.</p>
+<p>But beneath that surface impulse, something deeper is stirring. A sense of unease. A need to feel oriented in a confusing world. A desire to feel connected to something larger than yourself. A longing to feel like you understand where you stand, what matters, and what you can do about any of it.</p>
+<p>The check is a reflex. But the need beneath it is real.</p>
+<p>Here's how you can tell the difference. If the need were just information — pure, simple, factual knowledge — then reading a Wikipedia page would satisfy it. Checking an encyclopedia. Looking up a specific fact. Done. Satisfied.</p>
+<p>But the news feed doesn't feel like that. The news feed produces a different kind of consumption — urgent, emotional, repetitive. You don't check the news the way you check an encyclopedia. You check it the way you reach for something when you're hungry.</p>
+<p>What are you actually looking for when you scroll? Not just information. Something deeper.</p>
+<p>That something is what we need to name now. Because you can't satisfy a hunger you can't identify.</p>
+<h3 id="real-hunger-vs-craving"><a class="header" href="#real-hunger-vs-craving">Real Hunger vs. Craving</a></h3>
+<p>Let's make a crucial distinction. It's the difference between two kinds of wanting.</p>
+<p>Think of a time you were genuinely hungry. Not craving a snack — actually hungry, the deep, physical need for nourishment. You ate a meal. The hunger went away. It didn't return for hours. And when it was satisfied, you didn't think about food at all. You just felt full, content, able to move on with your day.</p>
+<p>Now think of a craving. The restless, urgent pull toward something specific — a sugary snack, a salty treat, another drink. You consume it. The craving eases briefly. But it returns, often stronger, a short time later. The craving is never truly satisfied. It just gets temporarily quieted.</p>
+<p>Real hunger is satisfied by real food. Craving is never satisfied by more craving.</p>
+<p>The news feed produces the second, not the first.</p>
+<p>Your real needs — safety, orientation, agency, meaning — are like hunger. They're legitimate. They can be satisfied. There is real food for them in the world.</p>
+<p>The scroll is like craving. Urgent, repetitive, insatiable. It treats anxiety, uncertainty, and boredom as problems that only the feed can solve. But the feed never actually solves them. It just quiets the discomfort for a few minutes, then the craving returns.</p>
+<p>And here's the cruel part: every time you feed the craving, the real hunger gets buried deeper. You stop being able to tell the difference between what you actually need and what the feed has trained you to want.</p>
+<h3 id="the-four-hungers"><a class="header" href="#the-four-hungers">The Four Hungers</a></h3>
+<p>So what are you actually starving for? Let's name the hungers. They're not complicated. They're the deepest, most human needs there are.</p>
+<p>The need to feel safe. You want to know that you and the people you love are not in danger. That the world is not about to collapse on you. That there's ground beneath your feet.</p>
+<p>The need to feel oriented. You want to understand where you stand in the world. What's happening around you. What the shape of reality is. You want a coherent picture, not chaos.</p>
+<p>The need to feel agency. You want to believe that your actions matter. That you can do something meaningful, make something better, affect the world in some small way. You don't want to be a passive observer.</p>
+<p>The need for meaning. You want to feel connected to something larger than yourself — a community, a purpose, a sense that your life is part of something bigger.</p>
+<p>These are real needs. They're not weaknesses. They're not flaws. They're what it means to be a human being, fully alive.</p>
+<p>And the news feed promises all four.</p>
+<p>It promises safety: <em>stay informed, stay alert, know what's coming.</em> It promises orientation: <em>here's what's happening in the world.</em> It promises agency: <em>be an engaged citizen, stay connected to the issues.</em> It promises meaning: <em>be part of the conversation, care about what matters.</em></p>
+<p>But look at what it actually delivers.</p>
+<p>Safety? It produces anxiety. Constant, low-grade alarm. The feeling that something terrible is always about to happen.</p>
+<p>Orientation? It produces fragments. Headlines without context. Outrage without understanding. A fog of disconnected pieces that make the world feel more confusing, not less.</p>
+<p>Agency? It produces outrage that goes nowhere. Anger that stays in your chest. The feeling of engagement without any actual action.</p>
+<p>Meaning? It produces a sense of urgency that evaporates. The feeling of being part of something important that fades the moment you put the phone down.</p>
+<p>The feed promises food. It delivers salt water.</p>
+<h3 id="the-starvation-cycle"><a class="header" href="#the-starvation-cycle">The Starvation Cycle</a></h3>
+<p>Here's the most painful part of this whole mechanism. The feed doesn't just fail to satisfy your real hungers. It actively deepens them.</p>
+<p>Think about what happens when you spend an hour scrolling through the news. Before the scroll, there's a vague sense of unease — a need for safety, orientation, agency, meaning. It's real, but it's manageable. It's the quiet hunger of a human being who hasn't yet found what they're looking for.</p>
+<p>After the scroll, what's left?</p>
+<p>More anxiety. More confusion. Less energy for meaningful action. The hour didn't satisfy any of the real needs. It deepened them. The hunger for safety is now sharper, because you've spent an hour reading about dangers you can't control. The hunger for orientation is now more acute, because you've consumed forty fragments that don't add up to anything coherent. The hunger for agency is now more desperate, because you've been reminded of all the problems you can't solve. The hunger for meaning is now more painful, because you've spent an hour feeling connected to nothing real.</p>
+<p>The feed promises to feed you. It leaves you starving.</p>
+<p>And the starvation keeps you coming back. Because you're still hungry. And the only thing the feed has taught you to do when you're hungry is to check the feed again.</p>
+<p>This is the cycle. The real hunger drives you to the feed. The feed fails to satisfy the hunger. The hunger deepens. You return to the feed. The hunger deepens further. And on, and on.</p>
+<p>The feed isn't a source of nourishment. It's a starvation machine.</p>
+<h3 id="the-hunger-is-legitimate--the-food-is-real"><a class="header" href="#the-hunger-is-legitimate--the-food-is-real">The Hunger Is Legitimate — The Food Is Real</a></h3>
+<p>Here's the turn. The most important thing I can tell you in this chapter.</p>
+<p>Your hunger is not the problem. Your hunger is not something to be ashamed of. Your hunger is not something to suppress, ignore, or overcome.</p>
+<p>Your hunger is legitimate. It's real. It's pointing you toward something you actually need.</p>
+<p>The problem has never been the hunger. The problem has been the food. You've been trying to satisfy a deep, human hunger with something that was never designed to satisfy it — a stream of fragments and alarms that only makes the hunger worse.</p>
+<p>But the real food exists. It's out there.</p>
+<p>Safety doesn't come from the feed. It comes from real, local, actionable awareness — knowing your neighborhood, your community, the actual risks and resources in your life.</p>
+<p>Orientation doesn't come from the feed. It comes from deliberate, chosen engagement with coherent sources — books, long-form reporting, conversations with people who understand things deeply.</p>
+<p>Agency doesn't come from the feed. It comes from doing things — volunteering, organizing, creating, helping, acting in your own community.</p>
+<p>Meaning doesn't come from the feed. It comes from connection — real relationships, real communities, real purposes that you choose and cultivate.</p>
+<p>The food is real. It's available. And it's never been in the feed.</p>
+<p>The feed has been standing between you and the food, pretending to be nourishment while keeping you from the actual meal. Every hour spent scrolling was an hour not spent finding real safety, real orientation, real agency, real meaning.</p>
+<h3 id="the-permission-to-be-hungry"><a class="header" href="#the-permission-to-be-hungry">The Permission to Be Hungry</a></h3>
+<p>So here's what I want you to take from this chapter.</p>
+<p>You are not broken. You are not weak. You are not someone with a character flaw that makes you compulsively check the news.</p>
+<p>You are a human being with real hunger. And the hunger is good. It's the signal that you're alive, that you care, that you're connected to the world in ways that matter.</p>
+<p>The news feed has been exploiting that hunger. It's been feeding you salt water and calling it food. It's been keeping you starving while convincing you that you're nourished.</p>
+<p>But once you see the difference — once you can name the real hungers and recognize the fake food — something shifts. The craving loses its power. Not because you've suppressed it, but because you've seen it for what it is.</p>
+<p>And underneath the craving, the real hunger is still there. Waiting to be fed.</p>
+<p>The real hunger is not the enemy. It's the guide. It's pointing you toward what you actually need. And what you actually need has never been in the feed.</p>
+<p>You've been starving. But you don't have to stay starving.</p>
+<p>The food is real. The hunger is valid. And the feed was never going to satisfy either of them.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="13.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="15.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="13.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="15.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
